@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Movibe Sports | Mais movimento e conexão no seu condomínio</title>
+    <meta
+      name="description"
+      content="Leve atividades físicas, saúde e bem-estar para dentro do seu condomínio com a estrutura completa e profissionais qualificados da Movibe Sports."
+    />
+    <link rel="icon" href="logo preta vetor.png" />
+    
+    <!-- Preload das fontes para melhor performance e SEO -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Estilos globais e de página -->
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.2.3/dist/lenis.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <style>
+      /* Evita flash de conteúdo não estilizado durante o carregamento */
+      body {
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+      body.mv-loaded {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============ SVG Sprite (Ícones) ============ -->
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <!-- WhatsApp (monoline/outline) -->
+      <symbol id="ic-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        <path d="M8.5 9.5c.3-.5.7-.5 1 0l1 1.5c.3.5.1 1-.2 1.3l-.5.5c.4.8 1.1 1.5 2 2l.5-.5c.3-.3.8-.5 1.3-.2l1.5 1c.5.3.5.7 0 1-.5.5-1.2.7-1.8.5-1.2-.4-2.8-1.5-4-3.5S8 11.2 8.2 10.2c0-.3.1-.5.3-.7z" />
+      </symbol>
+      <!-- Seta (Arrow) -->
+      <symbol id="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <!-- Estrela (Star - Filled) -->
+      <symbol id="ic-star" viewBox="0 0 24 24">
+        <polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9" fill="currentColor" />
+      </symbol>
+      <!-- HeartPulse (Qualidade de Vida) -->
+      <symbol id="ic-heart-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        <path d="M3.22 12H9.5l1.5-3 2 6 1.5-3h3.17" />
+      </symbol>
+      <!-- Building2 (Condomínios) -->
+      <symbol id="ic-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18" />
+        <path d="M18 12h4v10H2V12h4" />
+        <path d="M12 6v4" />
+        <path d="M12 14v4" />
+        <path d="M8 10h.01" />
+        <path d="M8 14h.01" />
+        <path d="M16 10h.01" />
+        <path d="M16 14h.01" />
+      </symbol>
+      <!-- UserRoundCheck (Personal Trainer / Profissional Qualificado) -->
+      <symbol id="ic-user-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <polyline points="16 11 18 13 22 9" />
+      </symbol>
+      <!-- UsersRound (Comunidade / Aulas Coletivas) -->
+      <symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </symbol>
+      <!-- ClipboardList (Praticidade / Planejamento) -->
+      <symbol id="ic-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+        <path d="M9 12h6" />
+        <path d="M9 16h6" />
+        <path d="M9 8h6" />
+      </symbol>
+      <!-- UserCheck (Profissionais Parceiros) -->
+      <symbol id="ic-user-check-simple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+        <polyline points="17 21 19 23 23 19" />
+      </symbol>
+      <!-- HeartHandshake (Moradores Conectados) -->
+      <symbol id="ic-handshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        <path d="M8 13h4.5a1.5 1.5 0 0 0 1.5-1.5v-1a1.5 1.5 0 0 0-1.5-1.5H11" />
+        <path d="M16 13h-4.5a1.5 1.5 0 0 1-1.5-1.5v-1a1.5 1.5 0 0 1 1.5-1.5H13" />
+      </symbol>
+      <!-- BadgeCheck (Satisfação) -->
+      <symbol id="ic-badge-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <!-- Baby (Kids) -->
+      <symbol id="ic-baby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 12h.01" />
+        <path d="M15 12h.01" />
+        <path d="M10 16c.5 1 1.5 1 2 1s1.5 0 2-1" />
+        <path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5.5 5 1.4" />
+        <path d="M19 6c.5 1 1.5 1.5 3 1.5" />
+        <path d="M12 3c.5-1.5 1.5-2 3-2" />
+      </symbol>
+      <!-- Activity (Lutas / Artes Marciais) -->
+      <symbol id="ic-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+      </symbol>
+      <!-- Dumbbell (Funcional) -->
+      <symbol id="ic-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6.5 6.5 11 11" />
+        <path d="m21 21-1-1" />
+        <path d="m3 3 1 1" />
+        <path d="m18.5 5.5 2.5 2.5" />
+        <path d="m5.5 18.5 2.5 2.5" />
+        <path d="M8.5 14.5 14.5 8.5" />
+        <path d="m14 6.5 3.5-3.5a2.12 2.12 0 0 1 3 3L17 9.5" />
+        <path d="m10 17.5-3.5 3.5a2.12 2.12 0 0 1-3-3L7 14.5" />
+      </symbol>
+      <!-- Heart (Bem-estar) -->
+      <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+      </symbol>
+      <!-- Home (Praticidade / Comodidade / Sem sair de casa) -->
+      <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </symbol>
+      <!-- Phone (Contato) -->
+      <symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </symbol>
+      <!-- Mail (Contato) -->
+      <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+      </symbol>
+      <!-- Globe (Contato) -->
+      <symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+        <path d="M2 12h20" />
+      </symbol>
+      <!-- Instagram (Contato / Social) -->
+      <symbol id="ic-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none" />
+      </symbol>
+    </svg>
+
+    <!-- ============ CABEÇALHO (Header) ============ -->
+    <header class="mv-header">
+      <div class="mv-container mv-header-inner">
+        <a class="mv-brand mv-logo-anim" href="index.html" aria-label="Movibe Sports — Início">
+          <img class="mv-logo" src="logo preta vetor.png" alt="Movibe Sports Logo" />
+        </a>
+
+        <!-- Menu Hamburger Mobile -->
+        <button class="mv-nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+        <!-- Navegação Principal -->
+        <nav class="mv-nav-links" aria-label="Navegação principal">
+          <a class="is-active" href="index.html">Home</a>
+          <a href="#sobre">Quem Somos</a>
+          <a class="mv-has-dropdown" href="#servicos">
+            Aulas e Serviços <svg class="mv-dropdown-ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+          <a href="#condominios">Condomínios</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a class="mv-btn mv-btn--pink mv-nav-cta" href="#" data-whatsapp>
+            <svg class="mv-ic" viewBox="0 0 24 24" style="margin-right: 6px;"><use href="#ic-wa" /></svg>Fale Conosco
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ SEÇÃO HERO ============ -->
+      <section class="mv-hero-section">
+        <!-- Splash decorativo esquerdo -->
+        <img class="mv-splash mv-splash--hero-mid" src="img/splash_color_a.png" alt="" />
+
+        <!-- Imagem full-bleed direita -->
+        <div class="mv-hero-img-container">
+          <img src="img/imgi_70_590422953_18183135766357422_5307440493981385268_n.webp" alt="Crianças praticando karatê no condomínio - Movibe Sports" />
+        </div>
+
+        <div class="mv-container">
+          <!-- Textos e Ações -->
+          <div class="mv-hero-copy">
+<h1 class="mv-hero-title mv-anim">
+              O movimento que<br />
+              transforma condomínios<br />
+              em verdadeiras<br />
+              <span class="highlight">comunidades ativas.</span>
+            </h1>
+            <p class="mv-hero-sub mv-anim">
+              A <strong>Movibe</strong> leva estrutura completa e profissionais qualificados para transformar espaços do seu condomínio em mais qualidade de vida para todas as idades.
+            </p>
+            <div class="mv-hero-actions mv-anim">
+              <a class="mv-btn mv-btn--pink" href="#" data-whatsapp>
+                <svg class="mv-ic" viewBox="0 0 24 24" style="margin-right: 8px;"><use href="#ic-wa" /></svg>
+                Agende uma reunião agora mesmo
+              </a>
+            </div>
+
+            <!-- Prova Social -->
+            <div class="mv-hero-social mv-anim">
+              <div class="mv-avatar-group">
+                <!-- Avatares gerados/recortados a partir de fotos do projeto -->
+                <img class="mv-avatar" src="img/imgi_44_616167007_17873096394500429_1426863225338593055_n.webp" alt="Morador 1" />
+                <img class="mv-avatar" src="img/imgi_12_508251173_1628986654455682_8778459595587647218_n.webp" alt="Morador 2" />
+                <img class="mv-avatar" src="img/imgi_14_408860856_381821827602715_8055672753692366702_n.webp" alt="Morador 3" />
+              </div>
+              <div class="mv-social-copy">
+                <div class="mv-stars" aria-label="Avaliação 5 estrelas">
+                  <svg viewBox="0 0 24 24"><use href="#ic-star" /></svg>
+                  <svg viewBox="0 0 24 24"><use href="#ic-star" /></svg>
+                  <svg viewBox="0 0 24 24"><use href="#ic-star" /></svg>
+                  <svg viewBox="0 0 24 24"><use href="#ic-star" /></svg>
+                  <svg viewBox="0 0 24 24"><use href="#ic-star" /></svg>
+                </div>
+                <span class="mv-social-text">100+ condomínios já movidos</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============ SEÇÃO DE BENEFÍCIOS ============ -->
+      <section class="mv-benefits-section">
+        <div class="mv-container">
+          <div class="mv-benefits-grid">
+            <!-- Card 1 -->
+            <div class="mv-benefit-card mv-benefit-card--green">
+              <div class="mv-benefit-icon-wrapper">
+                <i class="ti ti-run"></i>
+              </div>
+              <div class="mv-benefit-content">
+                <span class="mv-benefit-title">Mais qualidade de vida</span>
+                <span class="mv-benefit-desc">Para todas as idades</span>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="mv-benefit-card mv-benefit-card--blue">
+              <div class="mv-benefit-icon-wrapper">
+                <i class="ti ti-sofa"></i>
+              </div>
+              <div class="mv-benefit-content">
+                <span class="mv-benefit-title">Praticidade e comodidade</span>
+                <span class="mv-benefit-desc">Sem sair de casa</span>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="mv-benefit-card mv-benefit-card--pink">
+              <div class="mv-benefit-icon-wrapper">
+                <i class="ti ti-medal"></i>
+              </div>
+              <div class="mv-benefit-content">
+                <span class="mv-benefit-title">Profissionais qualificados</span>
+                <span class="mv-benefit-desc">Experiência e segurança</span>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="mv-benefit-card mv-benefit-card--orange">
+              <div class="mv-benefit-icon-wrapper">
+                <i class="ti ti-heart-handshake"></i>
+              </div>
+              <div class="mv-benefit-content">
+                <span class="mv-benefit-title">Comunidade mais unida</span>
+                <span class="mv-benefit-desc">Conexão e bem-estar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SEÇÃO NOSSAS AULAS E SERVIÇOS ============ -->
+      <section class="mv-services-section" id="servicos">
+        <img class="mv-splash mv-splash--services-left" src="img/splash_color_a.png" alt="" />
+        <img class="mv-splash mv-splash--services-right" src="img/splash_color_b.png" alt="" />
+        <div class="mv-container">
+          <div class="mv-section-header">
+            <span class="mv-section-eyebrow">NOSSAS AULAS E SERVIÇOS</span>
+            <h2 class="mv-section-title">Para todas as idades.<br />Para todos os <span class="cursive">objetivos.</span></h2>
+          </div>
+          
+          <div class="mv-services-grid">
+            <!-- Aulas Coletivas -->
+            <div class="mv-service-card">
+              <div class="mv-service-img-wrapper">
+                <img src="img/imgi_23_703461536_18201624226357422_1459974112377162948_n.webp" alt="Aulas Coletivas — Movibe Sports" />
+              </div>
+              <div class="mv-service-content">
+                <div class="mv-service-badge mv-service-badge--pink"><i class="ti ti-users-group"></i></div>
+                <span class="mv-service-name">Aulas Coletivas</span>
+                <p class="mv-service-desc">Diversas modalidades para movimentar corpo e mente.</p>
+              </div>
+            </div>
+
+            <!-- Personal Trainer -->
+            <div class="mv-service-card">
+              <div class="mv-service-img-wrapper">
+                <img src="img/imgi_25_700708264_18200982043357422_1560150539762058846_n.webp" alt="Personal Trainer — Movibe Sports" />
+              </div>
+              <div class="mv-service-content">
+                <div class="mv-service-badge mv-service-badge--orange"><i class="ti ti-barbell"></i></div>
+                <span class="mv-service-name">Personal Trainer</span>
+                <p class="mv-service-desc">Treinos personalizados com foco nos seus resultados.</p>
+              </div>
+            </div>
+
+            <!-- Kids -->
+            <div class="mv-service-card">
+              <div class="mv-service-img-wrapper">
+                <img src="img/imgi_53_589917404_856782697047235_7880491530965556093_n.webp" alt="Kids — Movibe Sports" />
+              </div>
+              <div class="mv-service-content">
+                <div class="mv-service-badge mv-service-badge--pink"><i class="ti ti-balloon"></i></div>
+                <span class="mv-service-name">Kids</span>
+                <p class="mv-service-desc">Atividades divertidas que desenvolvem e educam.</p>
+              </div>
+            </div>
+
+            <!-- Lutas -->
+            <div class="mv-service-card">
+              <div class="mv-service-img-wrapper">
+                <img src="img/crops/practice_2.png" alt="Lutas — Movibe Sports" />
+              </div>
+              <div class="mv-service-content">
+                <div class="mv-service-badge mv-service-badge--orange"><i class="ti ti-sword"></i></div>
+                <span class="mv-service-name">Lutas</span>
+                <p class="mv-service-desc">Modalidades que ensinam disciplina e autoconfiança.</p>
+              </div>
+            </div>
+
+            <!-- Pilates -->
+            <div class="mv-service-card">
+              <div class="mv-service-img-wrapper">
+                <img src="img/imgi_22_705647611_18201723091357422_449246462548195363_n.webp" alt="Pilates — Movibe Sports" />
+              </div>
+              <div class="mv-service-content">
+                <div class="mv-service-badge mv-service-badge--green"><i class="ti ti-stretching"></i></div>
+                <span class="mv-service-name">Pilates</span>
+                <p class="mv-service-desc">Fortalecimento, postura e flexibilidade para todos.</p>
+              </div>
+            </div>
+
+            <!-- Natação -->
+            <div class="mv-service-card">
+              <div class="mv-service-img-wrapper">
+                <img src="img/imgi_43_616439975_17873214600500429_3502758603071420240_n.webp" alt="Natação — Movibe Sports" />
+              </div>
+              <div class="mv-service-content">
+                <div class="mv-service-badge mv-service-badge--blue"><i class="ti ti-swimming"></i></div>
+                <span class="mv-service-name">Natação</span>
+                <p class="mv-service-desc">Atividade completa para todas as idades e objetivos.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SEÇÃO COMO FUNCIONA ============ -->
+      <section class="mv-how-section" id="como-funciona">
+        <img class="mv-splash mv-splash--how-right" src="img/splash_color_d.png" alt="" />
+        <div class="mv-container mv-how-grid">
+          <div class="mv-how-copy">
+            <span class="mv-eyebrow">COMO FUNCIONA</span>
+            <h2 class="mv-how-title">A Movibe<br />no seu condomínio</h2>
+            <p class="mv-how-sub">Nós cuidamos de tudo para que o seu condomínio ofereça mais bem-estar com praticidade e segurança.</p>
+            <a class="mv-btn mv-btn--blue" href="#" data-whatsapp>
+              Quero saber mais <svg class="mv-ic-right" style="width: 18px; height: 18px; fill: none; margin-left: 8px; vertical-align: middle; stroke-width: 2.5;"><use href="#ic-wa" /></svg>
+            </a>
+          </div>
+          
+          <div class="mv-how-steps">
+            <!-- Passo 1 -->
+            <div class="mv-step-item">
+              <div class="mv-step-badge mv-step-badge--green">
+                <svg viewBox="0 0 24 24"><use href="#ic-building" /></svg>
+              </div>
+              <div class="mv-step-seq">1</div>
+              <p class="mv-step-text">Entendemos as necessidades do seu condomínio</p>
+            </div>
+
+            <!-- Passo 2 -->
+            <div class="mv-step-item">
+              <div class="mv-step-badge mv-step-badge--pink">
+                <svg viewBox="0 0 24 24"><use href="#ic-users" /></svg>
+              </div>
+              <div class="mv-step-seq">2</div>
+              <p class="mv-step-text">Criamos um plano personalizado com aulas e horários</p>
+            </div>
+
+            <!-- Passo 3 -->
+            <div class="mv-step-item">
+              <div class="mv-step-badge mv-step-badge--orange">
+                <svg viewBox="0 0 24 24"><use href="#ic-user-check" /></svg>
+              </div>
+              <div class="mv-step-seq">3</div>
+              <p class="mv-step-text">Levamos estrutura e profissionais qualificados</p>
+            </div>
+
+            <!-- Passo 4 -->
+            <div class="mv-step-item">
+              <div class="mv-step-badge mv-step-badge--blue">
+                <svg viewBox="0 0 24 24"><use href="#ic-heart" /></svg>
+              </div>
+              <div class="mv-step-seq">4</div>
+              <p class="mv-step-text">Moradores mais ativos, saudáveis e conectados</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SEÇÃO MOVIBE NA PRÁTICA ============ -->
+      <section class="mv-practice-section" id="condominios">
+        <img class="mv-splash mv-splash--practice-green" src="img/splash_color_b.png" alt="" />
+        <div class="mv-container mv-practice-grid">
+          <div class="mv-practice-copy">
+            <span class="mv-eyebrow">MOVIBE NA PRÁTICA</span>
+            <h2 class="mv-practice-title">Movemos pessoas.<br />Transformamos<br /><span class="cursive">comunidades.</span></h2>
+            <a class="mv-btn mv-btn--pink" href="#" data-whatsapp>
+              Ver mais momentos <svg class="mv-ic-right" style="width:16px;height:16px;fill:none;margin-left:6px;vertical-align:middle;stroke-width:2.5;"><use href="#ic-wa" /></svg>
+            </a>
+          </div>
+
+          <div class="mv-practice-carousel-wrapper">
+            <!-- Esteira Infinita -->
+            <div class="mv-conveyor-wrapper">
+              <div class="mv-conveyor-track">
+                <!-- Set original -->
+                <div class="mv-gallery-img"><img src="img/imgi_29_657821555_971369358904276_531267071782965458_n.webp" alt="Esportes ao ar livre — Movibe Sports" /></div>
+                <div class="mv-gallery-img"><img src="img/imgi_70_590422953_18183135766357422_5307440493981385268_n.webp" alt="Artes marciais no condomínio — Movibe Sports" /></div>
+                <div class="mv-gallery-img"><img src="img/imgi_32_635642360_1588845105723618_4284351269382184541_n.webp" alt="Exercícios coletivos — Movibe Sports" /></div>
+                <div class="mv-gallery-img"><img src="img/imgi_33_631679238_1524027609085897_4986493611693916353_n.webp" alt="Integração de crianças — Movibe Sports" /></div>
+                <div class="mv-gallery-img"><img src="img/imgi_37_623709810_17874560934500429_4492875363055680115_n.webp" alt="Atividade no condomínio — Movibe Sports" /></div>
+                <div class="mv-gallery-img"><img src="img/imgi_35_631976823_2620802298291641_834088039989905868_n.webp" alt="Treinamento funcional — Movibe Sports" /></div>
+                <div class="mv-gallery-img"><img src="img/imgi_40_619194516_1927528644566981_2985254221193059769_n.webp" alt="Prática esportiva — Movibe Sports" /></div>
+                <div class="mv-gallery-img"><img src="img/imgi_43_616439975_17873214600500429_3502758603071420240_n.webp" alt="Comunidade ativa — Movibe Sports" /></div>
+                <div class="mv-gallery-img"><img src="img/imgi_55_590401045_18184294630357422_197026796015244757_n.webp" alt="Bem-estar — Movibe Sports" /></div>
+                <div class="mv-gallery-img"><img src="img/imgi_57_590403240_18184087534357422_5454407513159829876_n.webp" alt="Saúde e movimento — Movibe Sports" /></div>
+                <div class="mv-gallery-img"><img src="img/imgi_59_591133835_1917222802508831_1260874744022986019_n.webp" alt="Aulas ao ar livre — Movibe Sports" /></div>
+                <div class="mv-gallery-img"><img src="img/imgi_61_589270498_17868080070500429_1944275936170192493_n.webp" alt="Diversão em grupo — Movibe Sports" /></div>
+                <div class="mv-gallery-img"><img src="img/imgi_66_590410887_18183468871357422_8511975160506349633_n.webp" alt="Movimento e saúde — Movibe Sports" /></div>
+                <div class="mv-gallery-img"><img src="img/imgi_69_590422884_18183292333357422_9142423658483479761_n.webp" alt="Exercícios variados — Movibe Sports" /></div>
+                <div class="mv-gallery-img"><img src="img/imgi_71_588619247_18183132742357422_426345732058431641_n.webp" alt="Crianças ativas — Movibe Sports" /></div>
+                <div class="mv-gallery-img"><img src="img/imgi_72_584405197_859573319849060_2694058050142970946_n.webp" alt="Condomínio em movimento — Movibe Sports" /></div>
+                <!-- Duplicata para loop contínuo -->
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_29_657821555_971369358904276_531267071782965458_n.webp" alt="" /></div>
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_70_590422953_18183135766357422_5307440493981385268_n.webp" alt="" /></div>
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_32_635642360_1588845105723618_4284351269382184541_n.webp" alt="" /></div>
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_33_631679238_1524027609085897_4986493611693916353_n.webp" alt="" /></div>
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_37_623709810_17874560934500429_4492875363055680115_n.webp" alt="" /></div>
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_35_631976823_2620802298291641_834088039989905868_n.webp" alt="" /></div>
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_40_619194516_1927528644566981_2985254221193059769_n.webp" alt="" /></div>
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_43_616439975_17873214600500429_3502758603071420240_n.webp" alt="" /></div>
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_55_590401045_18184294630357422_197026796015244757_n.webp" alt="" /></div>
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_57_590403240_18184087534357422_5454407513159829876_n.webp" alt="" /></div>
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_59_591133835_1917222802508831_1260874744022986019_n.webp" alt="" /></div>
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_61_589270498_17868080070500429_1944275936170192493_n.webp" alt="" /></div>
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_66_590410887_18183468871357422_8511975160506349633_n.webp" alt="" /></div>
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_69_590422884_18183292333357422_9142423658483479761_n.webp" alt="" /></div>
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_71_588619247_18183132742357422_426345732058431641_n.webp" alt="" /></div>
+                <div class="mv-gallery-img" aria-hidden="true"><img src="img/imgi_72_584405197_859573319849060_2694058050142970946_n.webp" alt="" /></div>
+              </div>
+            </div>
+
+            <!-- Card de Depoimento (fluxo normal) -->
+            <div class="mv-testimonial-card">
+              <span class="mv-testimonial-quote-icon">"</span>
+              <p class="mv-testimonial-quote">Desde que a Movibe chegou, nosso condomínio ganhou mais vida, saúde e integração. É um sucesso!</p>
+              <div class="mv-testimonial-author">
+                <span class="name">Juliana Andrade</span>
+                <span class="role">Síndica</span>
+                <span class="condo">Jardim Verona</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ============ SEÇÃO ESTATÍSTICAS ============ -->
+      <section class="mv-stats-section" id="depoimentos">
+        <div class="mv-container">
+          <div class="mv-stats-bar">
+            <!-- Stat 1 -->
+            <div class="mv-stat-item">
+              <div class="mv-stat-icon-wrapper">
+                <svg viewBox="0 0 24 24"><use href="#ic-building" /></svg>
+              </div>
+              <div class="mv-stat-info">
+                <span class="mv-stat-number">100+</span>
+                <span class="mv-stat-label">Condomínios atendidos</span>
+              </div>
+            </div>
+
+            <!-- Stat 2 -->
+            <div class="mv-stat-item">
+              <div class="mv-stat-icon-wrapper">
+                <svg viewBox="0 0 24 24"><use href="#ic-users" /></svg>
+              </div>
+              <div class="mv-stat-info">
+                <span class="mv-stat-number">15.000+</span>
+                <span class="mv-stat-label">Moradores impactados</span>
+              </div>
+            </div>
+
+            <!-- Stat 3 -->
+            <div class="mv-stat-item">
+              <div class="mv-stat-icon-wrapper">
+                <svg viewBox="0 0 24 24"><use href="#ic-user-check-simple" /></svg>
+              </div>
+              <div class="mv-stat-info">
+                <span class="mv-stat-number">300+</span>
+                <span class="mv-stat-label">Profissionais parceiros</span>
+              </div>
+            </div>
+
+            <!-- Stat 4 -->
+            <div class="mv-stat-item">
+              <div class="mv-stat-icon-wrapper">
+                <svg viewBox="0 0 24 24"><use href="#ic-badge-check" /></svg>
+              </div>
+              <div class="mv-stat-info">
+                <span class="mv-stat-number">98%</span>
+                <span class="mv-stat-label">Satisfação dos moradores</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ RODAPÉ (Footer) ============ -->
+    <footer class="mv-footer" id="blog">
+      <!-- Splashes de Tinta do Rodapé -->
+      <img class="mv-splash mv-splash-footer-blue" src="img/splash_color_d.png" alt="" />
+      <img class="mv-splash mv-splash-footer-pink" src="img/splash_color_a.png" alt="" />
+
+      <div class="mv-container">
+        <!-- Grade Principal: 3 Colunas -->
+        <div class="mv-footer-main">
+
+          <!-- Coluna 1: CTA -->
+          <div class="mv-footer-cta-col">
+            <h2 class="mv-footer-cta-title">Vamos levar mais movimento<br />para o seu condomínio?</h2>
+            <p class="mv-footer-cta-desc">Fale com nosso time e descubra como é fácil começar!</p>
+            <a class="mv-btn mv-btn--pink" href="#" data-whatsapp>
+              <svg class="mv-ic" viewBox="0 0 24 24"><use href="#ic-wa" /></svg>Fale pelo WhatsApp
+            </a>
+          </div>
+
+          <!-- Coluna 2: Logo Central -->
+          <div class="mv-footer-logo-col">
+            <img class="mv-footer-logo" src="logo vetor branca.png" alt="Movibe Sports Logo" />
+          </div>
+
+          <!-- Coluna 3: Contato -->
+          <div class="mv-footer-contact-col">
+            <ul class="mv-footer-contact-list">
+              <li>
+                <span class="mv-footer-contact-icon">
+                  <svg viewBox="0 0 24 24"><use href="#ic-wa" /></svg>
+                </span>
+                <a href="#" data-whatsapp class="mv-contact-link">+55 62 8599-1900</a>
+              </li>
+              <li>
+                <span class="mv-footer-contact-icon">
+                  <svg viewBox="0 0 24 24"><use href="#ic-instagram" /></svg>
+                </span>
+                <a href="https://www.instagram.com/movibesports/" target="_blank" rel="noopener noreferrer" class="mv-contact-link">@movibesports</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Navegação do Footer -->
+        <nav class="mv-footer-nav" aria-label="Navegação do rodapé">
+          <a href="index.html">Home</a>
+          <a href="#sobre">Quem Somos</a>
+          <a href="#servicos">Aulas e Serviços</a>
+          <a href="#condominios">Condomínios</a>
+          <a href="#depoimentos">Depoimentos</a>
+        </nav>
+
+        <!-- Barra Inferior -->
+        <div class="mv-footer-bottom">
+          <p class="mv-copyright">&copy; 2026 Movibe Sports. Todos os direitos reservados. <a href="#" data-whatsapp>Fale com a Movibe</a></p>
+          <div class="mv-social-icons">
+            <a href="https://www.instagram.com/movibesports/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="currentColor"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Libs via CDN -->
+    <script src="https://unpkg.com/lenis@1.2.3/dist/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/home.js"></script>
+  </body>
+</html>

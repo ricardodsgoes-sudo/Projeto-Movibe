@@ -1,0 +1,13 @@
+# Imagens de referência / rascunhos
+ChatGPT Image*.png
+template.png
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.swp
+*.swo
