@@ -193,7 +193,6 @@
 
 .mv-benefits-section {
   position: relative;
-  overflow: hidden;
   padding-bottom: 48px;
   background: var(--white);
   z-index: 5;
@@ -213,6 +212,7 @@
   align-items: center;
   gap: 16px;
   padding: 24px;
+  min-width: 0;
   background: var(--white);
   border-radius: 20px;
   box-shadow: var(--shadow-card);
@@ -271,6 +271,7 @@
 .mv-benefit-content {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .mv-benefit-title {
@@ -278,6 +279,7 @@
   font-weight: 800;
   color: var(--ink);
   line-height: 1.3;
+  overflow-wrap: break-word;
 }
 
 .mv-benefit-desc {
@@ -379,6 +381,45 @@
   /* Oculta splashes em telas muito pequenas para evitar overflow lateral */
   .mv-splash {
     display: none;
+  }
+
+  /* Compacta o copy da seção prática */
+  .mv-practice-copy .mv-eyebrow {
+    margin-bottom: 6px;
+  }
+
+  .mv-practice-title {
+    font-size: clamp(1.5rem, 6vw, 1.8rem);
+    margin-bottom: 14px;
+  }
+
+  /* Testimonial padding menor no mobile */
+  .mv-testimonial-card {
+    padding: 20px;
+  }
+
+  /* Benefícios: ícone menor em tela muito pequena */
+  .mv-benefit-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .mv-benefit-icon-wrapper i {
+    font-size: 20px;
+  }
+
+  .mv-benefit-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .mv-benefit-title {
+    font-size: 0.82rem;
+  }
+
+  .mv-benefit-desc {
+    font-size: 0.72rem;
   }
 }
 
@@ -835,6 +876,7 @@
 /* ---- Esteira Infinita (Conveyor Belt) ---- */
 .mv-practice-carousel-wrapper {
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -895,6 +937,9 @@
   border-radius: 20px;
   box-shadow: 0 16px 40px rgba(233, 94, 155, 0.25);
   transition: transform var(--slow), box-shadow var(--slow);
+  overflow-wrap: break-word;
+  word-break: break-word;
+  max-width: 100%;
 }
 
 .mv-testimonial-card:hover {
@@ -1359,7 +1404,7 @@
 @media (max-width: 980px) {
   .mv-footer-main {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 32px;
     text-align: center;
   }
 
@@ -1371,8 +1416,19 @@
     align-items: center;
   }
 
+  .mv-footer-contact-list {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
   .mv-footer-contact-list li {
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .mv-contact-link {
+    text-align: left;
   }
 }
 
