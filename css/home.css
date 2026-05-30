@@ -193,6 +193,7 @@
 
 .mv-benefits-section {
   position: relative;
+  overflow: hidden;
   padding-bottom: 48px;
   background: var(--white);
   z-index: 5;
@@ -314,7 +315,7 @@
   }
 
   .mv-hero-sub {
-    margin-bottom: 28px;
+    margin-bottom: 20px;
   }
 
   .mv-hero-actions {
@@ -329,33 +330,27 @@
     margin-top: -20px;
     padding: 0 10px;
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    gap: 12px;
   }
-}
 
-@media (max-width: 980px) {
   .mv-services-section,
   .mv-how-section,
   .mv-practice-section {
-    padding: 40px 0;
+    padding: 36px 0;
   }
 
   .mv-stats-section {
-    padding: 28px 0;
+    padding: 24px 0;
   }
-}
 
-@media (max-width: 580px) {
-  .mv-services-section,
-  .mv-how-section,
-  .mv-practice-section {
-    padding: 28px 0;
+  .mv-section-header {
+    margin-bottom: 28px;
   }
 }
 
 @media (max-width: 580px) {
   .mv-hero-section {
-    padding: 82px 0 32px;
+    padding: 82px 0 28px;
   }
 
   .mv-hero-actions {
@@ -365,6 +360,25 @@
 
   .mv-hero-actions .mv-btn {
     width: 100%;
+  }
+
+  .mv-services-section,
+  .mv-how-section,
+  .mv-practice-section {
+    padding: 24px 0;
+  }
+
+  .mv-stats-section {
+    padding: 20px 0;
+  }
+
+  .mv-section-header {
+    margin-bottom: 20px;
+  }
+
+  /* Oculta splashes em telas muito pequenas para evitar overflow lateral */
+  .mv-splash {
+    display: none;
   }
 }
 
@@ -563,7 +577,7 @@
 }
 
 .mv-how-title {
-  font-size: clamp(2.2rem, 3.8vw, 3rem);
+  font-size: clamp(1.8rem, 3.8vw, 3rem);
   font-weight: 900;
   letter-spacing: -0.02em;
   color: #000000;
@@ -707,7 +721,7 @@
 @media (max-width: 980px) {
   .mv-how-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 24px;
   }
 
   .mv-how-copy {
@@ -715,10 +729,14 @@
     text-align: center;
   }
 
+  .mv-how-sub {
+    margin-bottom: 24px;
+  }
+
   .mv-how-steps {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 28px 20px;
+    gap: 20px 16px;
     align-items: start;
   }
 
@@ -933,12 +951,16 @@
 @media (max-width: 980px) {
   .mv-practice-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 20px;
   }
 
   .mv-practice-copy {
     max-width: 100%;
     text-align: center;
+  }
+
+  .mv-practice-title {
+    margin-bottom: 20px;
   }
 }
 
@@ -1074,11 +1096,17 @@
 @media (max-width: 580px) {
   .mv-stats-bar {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 20px;
+    padding: 20px;
   }
-  
+
   .mv-stat-item {
     padding-left: 0;
+  }
+
+  .mv-gallery-img {
+    width: 120px;
+    height: 160px;
   }
 }
 
